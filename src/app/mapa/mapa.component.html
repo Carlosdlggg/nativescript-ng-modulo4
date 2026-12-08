@@ -1,0 +1,18 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Mapa" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout rows="*, auto">
+  <!-- Plugin de Google Maps (API key propia en AndroidManifest.xml) -->
+  <MapView row="0" (ready)="onMapReady($event)" (markerTap)="onMarkerTap($event)"></MapView>
+
+  <ScrollView row="1" orientation="horizontal" class="p-5">
+    <StackLayout orientation="horizontal">
+      <Button *ngFor="let lugar of lugares" [text]="lugar.titulo" class="-outline" style="font-size: 12; margin: 4;" (tap)="onIrA(lugar)"></Button>
+    </StackLayout>
+  </ScrollView>
+</GridLayout>

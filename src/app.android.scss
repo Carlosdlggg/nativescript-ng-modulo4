@@ -1,0 +1,9 @@
+// Import common styles
+@import 'app-common';
+
+// Place any CSS rules you want to apply only on Android here
+
+// Ajustes solo para Android (sobrecarga de nombre .android)
+.nt-drawer__header {
+  background-color: #3ddc84;
+}

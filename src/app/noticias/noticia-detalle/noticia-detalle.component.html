@@ -1,0 +1,11 @@
+<ActionBar class="action-bar" title="Detalle">
+  <NavigationButton text="Atrás" android.systemIcon="ic_menu_back" (tap)="onRegresar()"></NavigationButton>
+</ActionBar>
+
+<StackLayout class="page__content p-20" *ngIf="noticia">
+  <Label class="h2" [text]="noticia.titulo" textWrap="true"></Label>
+  <Label class="h4" [text]="'Categoría: ' + noticia.categoria"></Label>
+  <Label class="body m-t-10" [text]="noticia.resumen" textWrap="true"></Label>
+  <Button text="Compartir noticia" (tap)="onCompartir()" class="-primary m-t-20"></Button>
+  <Button text="Regresar" (tap)="onRegresar()" class="-outline m-t-20"></Button>
+</StackLayout>

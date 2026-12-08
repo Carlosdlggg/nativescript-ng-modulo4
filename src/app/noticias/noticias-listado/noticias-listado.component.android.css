@@ -1,0 +1,13 @@
+/* Estilos que solo aplican en Android */
+.noticias__item {
+  background-color: #e8f5e9;
+  border-left-width: 4;
+  border-left-color: #3ddc84;
+  padding: 12;
+  margin: 6 12;
+}
+.noticias__titulo { color: #1b5e20; font-size: 18; font-weight: bold; }
+.noticias__categoria { color: #2e7d32; font-size: 13; }
+.noticias__plataforma { color: #3ddc84; text-align: center; margin: 8; }
+.noticias__icono { width: 64; height: 64; margin-top: 16; }
+.noticias__form { margin: 8 12; }

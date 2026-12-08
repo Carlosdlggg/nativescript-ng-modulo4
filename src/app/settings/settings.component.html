@@ -1,0 +1,17 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Configuración" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<StackLayout class="page__content p-20">
+  <Label class="h3" text="Nombre de usuario"></Label>
+  <Label class="h2" [text]="nombreUsuario"></Label>
+  <Button text="Editar nombre" class="-primary m-t-10" (tap)="onEditar()"></Button>
+
+  <Label class="h3 m-t-30" text="URL de la API (Ngrok)"></Label>
+  <Label [text]="apiUrl" textWrap="true" style="color: #757575;"></Label>
+  <Label text="Se configura en src/app/config.ts" style="font-size: 12; color: #9e9e9e;"></Label>
+</StackLayout>

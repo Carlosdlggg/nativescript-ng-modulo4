@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<testsuite name="Chrome Headless 158.0.0.0 (Linux 0.0.0)" package="noticias" timestamp="2026-12-08T20:29:45" id="0" hostname="vm" tests="7" errors="0" failures="0" time="0.008">
+  <properties>
+    <property name="browser.fullName" value="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"/>
+  </properties>
+  <testcase name="noticiasReducer devuelve el estado inicial ante una acción desconocida" time="0.003" classname=".noticiasReducer"/>
+  <testcase name="noticiasReducer quitarFavorito quita la noticia indicada de favoritos" time="0.001" classname=".noticiasReducer quitarFavorito"/>
+  <testcase name="noticiasReducer agregarFavorito agrega una noticia a favoritos" time="0" classname=".noticiasReducer agregarFavorito"/>
+  <testcase name="noticiasReducer agregarFavorito no duplica una noticia que ya es favorita" time="0" classname=".noticiasReducer agregarFavorito"/>
+  <testcase name="noticiasReducer agregarFavorito no modifica el estado anterior (inmutabilidad)" time="0.003" classname=".noticiasReducer agregarFavorito"/>
+  <testcase name="noticiasReducer leerAhora agrega la noticia a la lista de leer ahora" time="0.001" classname=".noticiasReducer leerAhora"/>
+  <testcase name="noticiasReducer leerAhora no duplica una noticia en leer ahora" time="0" classname=".noticiasReducer leerAhora"/>
+  <system-out>
+    <![CDATA[
+]]>
+  </system-out>
+  <system-err/>
+</testsuite>

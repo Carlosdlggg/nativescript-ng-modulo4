@@ -1,0 +1,12 @@
+/* Estilos que solo aplican en iOS */
+.noticias__item {
+  background-color: #f2f2f7;
+  border-radius: 12;
+  padding: 14;
+  margin: 6 16;
+}
+.noticias__titulo { color: #007aff; font-size: 17; font-weight: 600; }
+.noticias__categoria { color: #8e8e93; font-size: 13; }
+.noticias__plataforma { color: #007aff; text-align: center; margin: 8; }
+.noticias__icono { width: 64; height: 64; margin-top: 16; }
+.noticias__form { margin: 8 16; }

@@ -1,0 +1,27 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Cámara y compartir" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView class="page__content">
+  <StackLayout class="p-20">
+    <!-- Token asignado por Firebase Cloud Messaging -->
+    <Label class="h3" text="Token de Firebase"></Label>
+    <TextView [text]="token$ | async" editable="false" style="font-size: 11; color: #555;"></TextView>
+    <Button text="Compartir token (texto)" class="-outline" (tap)="onCompartirToken()"></Button>
+
+    <!-- Cámara -->
+    <Label class="h3 m-t-20" text="Cámara"></Label>
+    <Button text="&#xf030;  Tomar foto" class="fas -primary" (tap)="onTomarFoto()"></Button>
+    <Image *ngIf="foto" [src]="foto" height="250" stretch="aspectFit" class="m-t-10"></Image>
+    <Button text="Compartir foto (imagen)" class="-primary" [isEnabled]="!!foto" (tap)="onCompartirFoto()"></Button>
+
+    <!-- Compartir imagen de recursos -->
+    <Label class="h3 m-t-20" text="Compartir imagen"></Label>
+    <Image src="res://logo" height="100" stretch="aspectFit"></Image>
+    <Button text="Compartir logo (imagen)" class="-outline" (tap)="onCompartirLogo()"></Button>
+  </StackLayout>
+</ScrollView>

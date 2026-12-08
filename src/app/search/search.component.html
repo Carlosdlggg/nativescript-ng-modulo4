@@ -1,0 +1,47 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Buscar noticias" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout rows="auto, auto, *" class="page__content">
+  <!-- Encabezado: gestos doubleTap (ordenar A-Z) y longPress (reiniciar), con animaciones -->
+  <GridLayout row="0" columns="auto, *" class="buscar__header">
+    <Label #iconoHeader col="0" class="fas buscar__header-icono" text="&#xf1ea;" (doubleTap)="onDoubleTapHeader()" (longPress)="onLongPressHeader()"></Label>
+    <Label col="1" class="buscar__ayuda" textWrap="true"
+      text="Doble tap en el ícono: ordenar A-Z. Mantén presionado: reiniciar. Desliza la lista hacia abajo para agregar noticias."></Label>
+  </GridLayout>
+
+  <!-- Formulario de búsqueda con two way binding y validador personalizado -->
+  <StackLayout row="1" class="buscar__form">
+    <GridLayout columns="*, auto, auto">
+      <TextField col="0" hint="Buscar por título o categoría" returnKeyType="search"
+        [(ngModel)]="termino" #terminoCtrl="ngModel" minLongitud="3"
+        (returnPress)="onBuscar(terminoCtrl.valid)"></TextField>
+      <Label #iconoBuscar col="1" class="fas buscar__boton" text="&#xf002;" (tap)="onBuscar(terminoCtrl.valid)"></Label>
+      <Button col="2" text="Buscar" class="-primary buscar__btn-buscar" (tap)="onBuscar(terminoCtrl.valid)"></Button>
+    </GridLayout>
+    <ActivityIndicator [busy]="cargando" [visibility]="cargando ? 'visible' : 'collapse'"></ActivityIndicator>
+    <Label *ngIf="terminoCtrl.hasError('minLongitud')" class="buscar__error"
+      [text]="'Mínimo ' + terminoCtrl.errors?.minLongitud.requerido + ' caracteres (llevas ' + terminoCtrl.errors?.minLongitud.actual + ')'"></Label>
+  </StackLayout>
+
+  <!-- Resultados de la API (Express vía Ngrok) con pull to refresh, favorito y plantilla FlexboxLayout -->
+  <PullToRefresh row="2" (refresh)="onPullToRefresh($event)">
+    <ListView [items]="resultados" (itemTap)="onItemTap($event)" class="list-group">
+      <ng-template let-noticia="item">
+        <FlexboxLayout flexDirection="row" alignItems="center" class="buscar__item">
+          <Label class="fas buscar__icono-item" text="&#xf1ea;"></Label>
+          <FlexboxLayout flexDirection="column" flexGrow="1" class="buscar__textos">
+            <Label class="buscar__titulo" [text]="noticia.titulo" textWrap="true"></Label>
+            <Label class="buscar__categoria" [text]="noticia.categoria"></Label>
+          </FlexboxLayout>
+          <Button text="&#xf005;" class="fas buscar__btn-favorito" (tap)="onFavorito(noticia)"></Button>
+          <Button text="Categoría" class="buscar__btn-categoria" (tap)="onCambiarCategoria(noticia)"></Button>
+        </FlexboxLayout>
+      </ng-template>
+    </ListView>
+  </PullToRefresh>
+</GridLayout>

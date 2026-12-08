@@ -1,0 +1,26 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Noticias" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView class="page__content">
+  <StackLayout class="noticias">
+    <!-- Ícono personalizado tomado de App_Resources -->
+    <Image src="res://noticias_icon" class="noticias__icono"></Image>
+    <Label class="noticias__plataforma" [text]="'Ejecutando en: ' + plataforma"></Label>
+
+    <GridLayout columns="*, auto" class="noticias__form">
+      <TextField col="0" hint="Título de la noticia" [(ngModel)]="nuevoTitulo"></TextField>
+      <Button col="1" text="Agregar" (tap)="onAgregar()" class="-primary"></Button>
+    </GridLayout>
+
+    <!-- Listado con *ngFor -->
+    <StackLayout *ngFor="let noticia of noticias" class="noticias__item" (tap)="onVerDetalle(noticia.id)">
+      <Label class="noticias__titulo" [text]="noticia.titulo"></Label>
+      <Label class="noticias__categoria" [text]="noticia.categoria"></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

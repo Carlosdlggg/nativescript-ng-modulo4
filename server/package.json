@@ -1,0 +1,13 @@
+{
+  "name": "noticias-api",
+  "version": "1.0.0",
+  "description": "API Express de noticias para la app NativeScript (módulo 3)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,24 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Inicio" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView class="page__content">
+  <StackLayout class="p-15">
+    <Label class="h2" [text]="'¡Hola, ' + nombreUsuario + '!'"></Label>
+    <Label class="h3 m-t-10" text="Leer ahora"></Label>
+
+    <Label *ngIf="(leerAhora$ | async)?.length === 0" class="m-t-10" textWrap="true"
+      text="Todavía no hay noticias. En Favoritos toca 'Leer ahora' y aparecerán aquí."></Label>
+
+    <!-- Elementos despachados con la acción "Leer ahora", leídos con store.select -->
+    <StackLayout *ngFor="let noticia of leerAhora$ | async" class="p-10 m-t-5"
+      style="background-color: #e3f2fd; border-radius: 8;">
+      <Label [text]="noticia.titulo" class="font-weight-bold" textWrap="true"></Label>
+      <Label [text]="noticia.resumen" textWrap="true" style="font-size: 13;"></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

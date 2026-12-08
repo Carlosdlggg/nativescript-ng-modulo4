@@ -1,0 +1,24 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="action-bar-title" text="Favoritos" colSpan="2"></Label>
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView class="page__content">
+  <StackLayout class="p-10">
+    <Label *ngIf="(favoritos$ | async)?.length === 0" class="h3 text-center m-20" textWrap="true"
+      text="Aún no tienes favoritos. Márcalos con la estrella en Buscar."></Label>
+
+    <GridLayout *ngFor="let noticia of favoritos$ | async" columns="*, auto, auto" class="p-10 m-b-5"
+      style="background-color: #f2f2f7; border-radius: 8;">
+      <StackLayout col="0">
+        <Label [text]="noticia.titulo" class="font-weight-bold" textWrap="true"></Label>
+        <Label [text]="noticia.categoria" style="color: #007aff; font-size: 13;"></Label>
+      </StackLayout>
+      <Button col="1" text="Leer ahora" class="-primary" style="font-size: 12; height: 36;" (tap)="onLeerAhora(noticia)"></Button>
+      <Button col="2" text="&#xf2ed;" class="fas" style="color: #d32f2f; width: 44; height: 36;" (tap)="onQuitar(noticia)"></Button>
+    </GridLayout>
+  </StackLayout>
+</ScrollView>
