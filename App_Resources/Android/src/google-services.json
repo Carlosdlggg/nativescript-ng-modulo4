@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1056033422158",
+    "project_id": "noticias-nativescript",
+    "storage_bucket": "noticias-nativescript.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1056033422158:android:9a9dd10947c2a39fc67c1f",
+        "android_client_info": {
+          "package_name": "org.nativescript.noticiasdrawer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBusKjTL1Rj9uVExgcwc9bDrgTRZ37j_VM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
